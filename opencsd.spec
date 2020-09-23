@@ -1,14 +1,13 @@
-%global opencsd_tag 3fc611aa5d3c9d6a40a88332903cf4230da74ad3
+%global opencsd_tag 957d18219d162f52ebe2426f32a4263ec10f357d
 
 Name:           opencsd
-Version:        0.14.1
-Release:        2%{?dist}
+Version:        0.14.3
+Release:        1%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD
 URL:            https://github.com/Linaro/OpenCSD
 Source0:        https://github.com/Linaro/OpenCSD/archive/%{opencsd_tag}.tar.gz
-Patch0:         0001-opencsd-build-shared-libraries-should-have-x-set.patch
 
 BuildRequires:  patch
 BuildRequires:  gcc
@@ -29,7 +28,6 @@ to develop CoreSight(tm) trace decoders.
 
 %prep
 %setup -q -n OpenCSD-%{opencsd_tag}
-%patch0 -p1
 
 %build
 cd decoder/build/linux
@@ -40,7 +38,7 @@ LIB_PATH=%{_lib} make %{?_smp_mflags}
 
 %install
 cd decoder/build/linux
-PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install
+PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF_SO_PERM=755
 
 
 %check
@@ -60,6 +58,9 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install
 
 #------------------------------------------------------------------------------
 %changelog
+* Wed Sep 23 2020 Jeremy Linton <jeremy.linton@arm.com> - 0.14.3-1
+- Update to upstream 0.14.3
+
 * Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.14.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
