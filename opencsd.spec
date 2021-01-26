@@ -2,7 +2,7 @@
 
 Name:           opencsd
 Version:        0.14.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD
@@ -58,6 +58,9 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF
 
 #------------------------------------------------------------------------------
 %changelog
+* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.14.3-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
+
 * Wed Sep 23 2020 Jeremy Linton <jeremy.linton@arm.com> - 0.14.3-1
 - Update to upstream 0.14.3
 
