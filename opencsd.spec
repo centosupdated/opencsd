@@ -1,8 +1,8 @@
-%global opencsd_tag 01d44a34f8fc057f4b041c01f8d9502d77fe612f
+%global opencsd_tag 9353f9ce57d417fe8cd2ace80106eb05691537ff
 
 Name:           opencsd
-Version:        1.0.0
-Release:        2%{?dist}
+Version:        1.1.1
+Release:        1%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD
@@ -58,10 +58,13 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF
 
 #------------------------------------------------------------------------------
 %changelog
+* Fri Sep 10 2021 Jeremy Linton <jeremy.linton@arm.com> - 1.1.1-1
+- Update to upstream 1.1.1
+
 * Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
-* Fri Jan 5 2021 Jeremy Linton <jeremy.linton@arm.com> - 1.0.0-1
+* Fri Feb 5 2021 Jeremy Linton <jeremy.linton@arm.com> - 1.0.0-1
 - Update to upstream 1.0.0
 
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.14.3-2
