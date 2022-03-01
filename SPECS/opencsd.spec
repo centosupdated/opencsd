@@ -1,8 +1,8 @@
-%global opencsd_tag 01d44a34f8fc057f4b041c01f8d9502d77fe612f
+%global opencsd_tag dac554d62d514b202174506995afc0e109ef3fea
 
 Name:           opencsd
-Version:        1.0.0
-Release:        5%{?dist}
+Version:        1.2.0
+Release:        2%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD
@@ -59,6 +59,14 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF
 
 #------------------------------------------------------------------------------
 %changelog
+* Fri Jan 21 2022 Michael Petlan <mpetlan@redhat.com> - 1.2.0-2
+- Update to upstream 1.2.0 -- fix opencsd_tag
+  Related: rhbz#2041578
+
+  * Fri Jan 21 2022 Michael Petlan <mpetlan@redhat.com> - 1.2.0-1
+- Update to upstream 1.2.0
+  Related: rhbz#2041578
+
 * Tue Dec 14 2021 Michael Petlan <mpetlan@redhat.com> - 1.0.0-5
 - Added some linker hardening flags to pass annocheck
   Related: rhbz#2031802
