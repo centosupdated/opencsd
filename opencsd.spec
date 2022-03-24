@@ -1,7 +1,7 @@
-%global opencsd_tag dac554d62d514b202174506995afc0e109ef3fea
+%global opencsd_tag fcc76f3925d98e49e77fdc86d75a7715e420d2b8
 
 Name:           opencsd
-Version:        1.2.0
+Version:        1.3.0
 Release:        1%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
@@ -58,6 +58,9 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF
 
 #------------------------------------------------------------------------------
 %changelog
+* Thu Mar 24 2022 Jeremy Linton <jeremy.linton@arm.com> - 1.3.0-1
+- Update to upstream 1.3.0
+
 * Wed Jan 19 2022 Jeremy Linton <jeremy.linton@arm.com> - 1.2.0-1
 - Update to upstream 1.2.0
 
