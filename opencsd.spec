@@ -2,12 +2,14 @@
 
 Name:           opencsd
 Version:        1.5.3
-Release:        0%{?dist}
+Release:        1%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD-3-Clause
 URL:            https://github.com/Linaro/OpenCSD
 Source0:        https://github.com/Linaro/OpenCSD/archive/%{opencsd_tag}.tar.gz
+
+Patch0:         0001-hack-test.patch
 
 BuildRequires:  patch
 BuildRequires:  gcc
@@ -28,6 +30,7 @@ to develop CoreSight(tm) trace decoders.
 
 %prep
 %setup -q -n OpenCSD-%{opencsd_tag}
+%patch -P0 -p1
 
 %build
 cd decoder/build/linux
@@ -38,17 +41,18 @@ LIB_PATH=%{_lib} make %{?_smp_mflags}
 
 %install
 cd decoder/build/linux
-PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF_SO_PERM=755
+PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install install_man DISABLE_STATIC=1 DEF_SO_PERM=755
 
 
 %check
-# no upstream unit tests yet
+LD_LIBRARY_PATH=%{buildroot}%{_libdir} decoder/tests/run_pkt_decode_tests.bash -bindir %{buildroot}%{_bindir}/ use-installed
 
 %files
 %license LICENSE
 %doc HOWTO.md README.md
 %{_libdir}/*so\.*
 %{_bindir}/*
+%{_mandir}/man1/trc_pkt_lister.1.gz
 
 %files devel
 %doc decoder/docs/prog_guide/*
@@ -58,6 +62,10 @@ PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make install DISABLE_STATIC=1 DEF
 
 #------------------------------------------------------------------------------
 %changelog
+* Tue Aug 27 2024 Jeremy Linton <jeremy.linton@arm.com> - 1.5.3-1
+- Ship the (newish) trc_pkt_lister man page, which is helpful and makes lint happy
+- Also, enable some basic decoding unit tests that ship with opencsd after we tweak them.
+
 * Tue Aug 27 2024 Jeremy Linton <jeremy.linton@arm.com> - 1.5.3-0
 - Update to upstream 1.5.3
 
