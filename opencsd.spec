@@ -1,8 +1,8 @@
-%global opencsd_tag adb97189b906d524d1c3008e67e4da34aaa0397d
+%global opencsd_tag 7323ae88d16be4f9972b0ad60198963c64d70070
 
 Name:           opencsd
-Version:        1.5.3
-Release:        1%{?dist}
+Version:        1.5.4
+Release:        0%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD-3-Clause
@@ -62,6 +62,9 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} decoder/tests/run_pkt_decode_tests.bash -
 
 #------------------------------------------------------------------------------
 %changelog
+* Thu Aug 29 2024 Jeremy Linton <jeremy.linton@arm.com> - 1.5.4-0
+- Update to upstream 1.5.4
+
 * Tue Aug 27 2024 Jeremy Linton <jeremy.linton@arm.com> - 1.5.3-1
 - Ship the (newish) trc_pkt_lister man page, which is helpful and makes lint happy
 - Also, enable some basic decoding unit tests that ship with opencsd after we tweak them.
