@@ -13,8 +13,6 @@ Signed-off-by: Jeremy Linton <jeremy.linton@arm.com>
  decoder/tests/run_pkt_decode_tests.bash | 14 +++-----------
  1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/decoder/tests/run_pkt_decode_tests.bash b/decoder/tests/run_pkt_decode_tests.bash
-index 30b56f2..4cd2e52 100755
 --- a/decoder/tests/run_pkt_decode_tests.bash
 +++ b/decoder/tests/run_pkt_decode_tests.bash
 @@ -46,6 +46,8 @@
@@ -26,7 +24,7 @@ index 30b56f2..4cd2e52 100755
  OUT_DIR=./results
  SNAPSHOT_DIR=./snapshots
  BIN_DIR=./bin/linux64/rel/
-@@ -73,10 +75,7 @@ echo "Running trc_pkt_lister on snapshot directories."
+@@ -73,10 +75,7 @@ echo "Running trc_pkt_lister on snapshot
  
  mkdir -p ${OUT_DIR}
  
@@ -51,7 +49,7 @@ index 30b56f2..4cd2e52 100755
  for test_dir in "${test_dirs_decode[@]}"
  do
 @@ -105,7 +99,6 @@ env | grep OPENCSD
- ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -logfilename "${OUT_DIR}/juno_r1_1_rangelimit.ppl"
+ ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -no_time_print -logfilename "${OUT_DIR}/juno_r1_1_rangelimit.ppl"
  unset OPENCSD_INSTR_RANGE_LIMIT
  echo "Done : Return $?"
 -env | grep OPENCSD
@@ -59,13 +57,10 @@ index 30b56f2..4cd2e52 100755
  echo "Test with bad opcode detect on using env var..."
  export OPENCSD_ERR_ON_AA64_BAD_OPCODE=1
 @@ -113,7 +106,6 @@ env | grep OPENCSD
- ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -logfilename "${OUT_DIR}/juno_r1_1_badopcode.ppl"
+ ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -no_time_print -logfilename "${OUT_DIR}/juno_r1_1_badopcode.ppl"
  unset OPENCSD_ERR_ON_AA64_BAD_OPCODE
  echo "Done : Return $?"
 -env | grep OPENCSD
  
  echo "Test with bad opcode detect on using flag..."
- ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -aa64_opcode_chk -logfilename "${OUT_DIR}/juno_r1_1_badopcode_flag.ppl"
--- 
-2.46.0
-
+ ${BIN_DIR}trc_pkt_lister -ss_dir "${SNAPSHOT_DIR}/juno_r1_1" $@ -decode -no_time_print -aa64_opcode_chk -logfilename "${OUT_DIR}/juno_r1_1_badopcode_flag.ppl"

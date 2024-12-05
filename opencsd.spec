@@ -1,13 +1,11 @@
-%global opencsd_tag 7323ae88d16be4f9972b0ad60198963c64d70070
-
 Name:           opencsd
-Version:        1.5.4
-Release:        0%{?dist}
+Version:        1.5.5
+Release:        1%{?dist}
 Summary:        An open source CoreSight(tm) Trace Decode library
 
 License:        BSD-3-Clause
 URL:            https://github.com/Linaro/OpenCSD
-Source0:        https://github.com/Linaro/OpenCSD/archive/%{opencsd_tag}.tar.gz
+Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 Patch0:         0001-hack-test.patch
 
@@ -28,9 +26,10 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 The opencsd-devel package contains headers and libraries needed
 to develop CoreSight(tm) trace decoders.
 
+
 %prep
-%setup -q -n OpenCSD-%{opencsd_tag}
-%patch -P0 -p1
+%autosetup -p1 -n OpenCSD-%{version}
+
 
 %build
 cd decoder/build/linux
@@ -62,6 +61,9 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} decoder/tests/run_pkt_decode_tests.bash -
 
 #------------------------------------------------------------------------------
 %changelog
+* Wed Dec 04 2024 Michel Lind <salimma@fedoraproject.org> - 1.5.5-1
+- Update to upstream 1.5.5
+
 * Thu Aug 29 2024 Jeremy Linton <jeremy.linton@arm.com> - 1.5.4-0
 - Update to upstream 1.5.4
 
